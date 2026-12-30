@@ -72,7 +72,8 @@ h1,h2,h3,p,figure,ul{margin:0;padding:0}
 @media (max-width:760px){.glass .g3{padding-left:52px;padding-right:52px}}
 
 html{-webkit-text-size-adjust:100%;scroll-padding-top:0}
-.lightbox{border:0;padding:20px;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;background:rgba(24,28,31,.96);color:#fff;font:20px 'Alegreya Sans',sans-serif}
+.lightbox{border:0;padding:20px;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;background:#181c1f;outline:none;color:#fff;font:20px 'Alegreya Sans',sans-serif}
+html.lb,html.lb body{background:#181c1f}.lightbox::backdrop{background:#181c1f}
 .lightbox[open]{display:flex;flex-direction:column;gap:14px}.lightbox>div{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .lightbox .pill{color:#23282b;background:#fff;border-color:#fff;flex:none}.lightbox .pic{flex:1;min-height:0;display:block;text-align:center;cursor:zoom-out}.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
 </style>
@@ -136,9 +137,9 @@ if (!this.spy) { this.spy = () => { if (this.off || !this.root) return; let on =
 }
 
 })();site.root=document.getElementById('site');site.componentDidMount();
-(()=>{const d=document.createElement('dialog');d.className='lightbox';d.innerHTML='<div><span></span><button type="button" class="pill">Close</button></div><button type="button" class="pic" aria-label="Close picture"><img alt=""></button>';document.body.append(d);const im=d.querySelector('img'),sp=d.querySelector('span');let from;
-document.addEventListener('click',(e)=>{const b=e.target.closest('[data-big]');if(b){from=b;im.src=b.dataset.big;im.alt=sp.textContent=b.dataset.alt;d.showModal();document.documentElement.style.overflow='hidden'}else if(e.target.closest('.lightbox button'))d.close()});
-d.addEventListener('close',()=>{document.documentElement.style.overflow='';im.removeAttribute('src');if(from)from.focus({preventScroll:true})})})();
+(()=>{const d=document.createElement('dialog');d.className='lightbox';d.tabIndex=-1;d.autofocus=true;d.innerHTML='<div><span></span><button type="button" class="pill">Close</button></div><button type="button" class="pic" aria-label="Close picture"><img alt=""></button>';document.body.append(d);const im=d.querySelector('img'),sp=d.querySelector('span');let from;
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-big]');if(b){from=b;im.src=b.dataset.big;im.alt=sp.textContent=b.dataset.alt;d.showModal();d.focus();document.documentElement.classList.add('lb');document.documentElement.style.overflow='hidden'}else if(e.target.closest('.lightbox button'))d.close()});
+d.addEventListener('close',()=>{document.documentElement.classList.remove('lb');document.documentElement.style.overflow='';im.removeAttribute('src');if(from)from.focus({preventScroll:true})})})();
 </script>
 </body>
 </html>
